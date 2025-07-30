@@ -1,5 +1,14 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import HelloWorld from "./components/HelloWorld.vue";
+import { useGameStore } from "./stores/gameStore";
+
+const gameStore = useGameStore();
+
+function addExampleCategory() {
+  gameStore.createCategory("Where to live");
+  gameStore.addOption("Mansion", "Where to live");
+  gameStore.addOption("Shack", "Where to live");
+}
 </script>
 
 <template>
@@ -12,6 +21,18 @@ import HelloWorld from './components/HelloWorld.vue'
     </a>
   </div>
   <HelloWorld msg="Vite + Vue" />
+
+  <button @click="addExampleCategory">Add Category</button>
+  <ul>
+    <li v-for="category in gameStore.activeGame.categories" :key="category.id">
+      {{ category.description }}
+      <ul>
+        <li v-for="option in category.options" :key="option.id">
+          {{ option.description }}
+        </li>
+      </ul>
+    </li>
+  </ul>
 </template>
 
 <style scoped>
