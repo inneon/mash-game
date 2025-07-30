@@ -1,7 +1,7 @@
-import { Game } from ".";
+import { GameModel, type Game } from "./game";
 
-export const generateDefaultGame = () => {
-  const game = new Game(crypto.randomUUID(), {
+export const generateDefaultGame = (): Game => {
+  const game = new GameModel(crypto.randomUUID(), {
     numberOfCategories: 3,
     numberOfOptions: 4,
   });

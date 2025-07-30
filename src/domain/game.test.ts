@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { Game, type GameSettings } from "./game";
+import { GameModel, type GameSettings } from "./game";
 
 describe("Game", () => {
   const buildGameSettings = (
@@ -13,7 +13,7 @@ describe("Game", () => {
   };
   describe("constructor", () => {
     it("constructs a new Game", () => {
-      const actual = new Game(
+      const actual = new GameModel(
         "2e39e77a-f901-4da9-ac45-c31c1b6cc3ed",
         buildGameSettings()
       );
@@ -23,13 +23,13 @@ describe("Game", () => {
     });
 
     it("will not accept an empty id", () => {
-      expect(() => new Game("", buildGameSettings())).toThrow(
+      expect(() => new GameModel("", buildGameSettings())).toThrow(
         "id cannot be empty"
       );
     });
 
     it("will not accept a whitespace id", () => {
-      expect(() => new Game("   ", buildGameSettings())).toThrow(
+      expect(() => new GameModel("   ", buildGameSettings())).toThrow(
         "id cannot be empty"
       );
     });
@@ -37,7 +37,7 @@ describe("Game", () => {
 
   describe("adding categories", () => {
     it("can add a category to a new game", () => {
-      const game = new Game(
+      const game = new GameModel(
         "a9d21ed1-06d0-419c-ba43-a54b3f2d4693",
         buildGameSettings()
       );
@@ -48,7 +48,7 @@ describe("Game", () => {
     });
 
     it("rejects adding the same category twice", () => {
-      const game = new Game(
+      const game = new GameModel(
         "a9d21ed1-06d0-419c-ba43-a54b3f2d4693",
         buildGameSettings()
       );
@@ -61,7 +61,7 @@ describe("Game", () => {
     });
 
     it("rejects adding too many categories", () => {
-      const game = new Game(
+      const game = new GameModel(
         "a9d21ed1-06d0-419c-ba43-a54b3f2d4693",
         buildGameSettings({ numberOfCategories: 1 })
       );
@@ -76,7 +76,7 @@ describe("Game", () => {
 
   describe("adding options", () => {
     it("can add an option to a category", () => {
-      const game = new Game(
+      const game = new GameModel(
         "a9d21ed1-06d0-419c-ba43-a54b3f2d4693",
         buildGameSettings()
       );
@@ -88,7 +88,7 @@ describe("Game", () => {
     });
 
     it("rejects adding an option to a category that is not added", () => {
-      const game = new Game(
+      const game = new GameModel(
         "a9d21ed1-06d0-419c-ba43-a54b3f2d4693",
         buildGameSettings()
       );
@@ -99,7 +99,7 @@ describe("Game", () => {
     });
 
     it("rejects adding too many options", () => {
-      const game = new Game(
+      const game = new GameModel(
         "a9d21ed1-06d0-419c-ba43-a54b3f2d4693",
         buildGameSettings({ numberOfOptions: 1 })
       );
@@ -113,7 +113,7 @@ describe("Game", () => {
     });
 
     it("rejects adding a duplicate option", () => {
-      const game = new Game(
+      const game = new GameModel(
         "a9d21ed1-06d0-419c-ba43-a54b3f2d4693",
         buildGameSettings()
       );

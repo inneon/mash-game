@@ -1,6 +1,6 @@
 // stores/gameStore.ts
 import { defineStore } from "pinia";
-import { Game, generateDefaultGame } from "../domain";
+import { type Game, generateDefaultGame } from "../domain";
 import type { CategoryDescription } from "../domain";
 
 type StoreState =

@@ -1,5 +1,4 @@
-export { Game } from "./game";
-export type { GameSettings } from "./game";
-export { Category, Option } from "./option";
+export type { Game, GameSettings } from "./game";
+export type { Category, Option } from "./option";
 export type { CategoryDescription } from "./option";
 export { generateDefaultGame } from "./defaultGame";

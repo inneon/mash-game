@@ -1,14 +1,21 @@
-import { Category, Option } from "./option";
-import type { CategoryDescription } from "./option";
+import { OptionModel, CategoryModel } from "./option";
+import { type CategoryDescription, type Category } from "./option";
 
 export interface GameSettings {
   numberOfCategories: number;
   numberOfOptions: number;
 }
 
-export class Game {
+export interface Game {
+  categories: readonly Category[];
+
+  createCategory: (categoryDescription: CategoryDescription) => void;
+  addOption: (option: string, categoryDescription: CategoryDescription) => void;
+}
+
+export class GameModel implements Game {
   readonly id;
-  readonly _categories: Category[] = [];
+  readonly _categories: CategoryModel[] = [];
   private readonly gameSettings;
   constructor(id: string, gameSettings: GameSettings) {
     if (!id.trim()) throw Error("id cannot be empty");
@@ -34,7 +41,7 @@ export class Game {
     }
 
     this._categories.push(
-      new Category(
+      new CategoryModel(
         crypto.randomUUID(),
         categoryDescription,
         this.gameSettings.numberOfOptions
@@ -50,6 +57,6 @@ export class Game {
       throw Error(`Category '${categoryDescription}' has not been added`);
     }
 
-    category.addOption(new Option(crypto.randomUUID(), option));
+    category.addOption(new OptionModel(crypto.randomUUID(), option));
   }
 }

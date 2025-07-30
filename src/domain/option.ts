@@ -1,4 +1,9 @@
-export class Option {
+export interface Option {
+  readonly id: string;
+  readonly description: string;
+}
+
+export class OptionModel implements Option {
   readonly id: string;
   readonly description: string;
   constructor(id: string, description: string) {
@@ -11,10 +16,16 @@ export class Option {
 
 export type CategoryDescription = "Where to live" | "Life partner" | "Car";
 
-export class Category {
+export interface Category {
   readonly id: string;
   readonly description: CategoryDescription;
-  private readonly _options: Option[] = [];
+  options: readonly Option[];
+}
+
+export class CategoryModel implements Category {
+  readonly id: string;
+  readonly description: CategoryDescription;
+  private readonly _options: OptionModel[] = [];
   private readonly _maxOptions: number;
   constructor(
     id: string,
@@ -36,7 +47,7 @@ export class Category {
     return this.options.length === this._maxOptions;
   }
 
-  addOption(option: Option) {
+  addOption(option: OptionModel) {
     if (
       this.options.some(({ description }) => option.description === description)
     ) {
