@@ -1,0 +1,56 @@
+export class Option {
+  readonly id: string;
+  readonly description: string;
+  constructor(id: string, description: string) {
+    if (!id.trim()) throw Error("id cannot be empty");
+    if (!description.trim()) throw Error("description cannot be empty");
+    this.id = id;
+    this.description = description;
+  }
+}
+
+export type CategoryDescription = "Where to live" | "Life partner" | "Car";
+
+export class Category {
+  readonly id: string;
+  readonly description: CategoryDescription;
+  private readonly _options: Option[] = [];
+  private readonly _maxOptions: number;
+  constructor(
+    id: string,
+    description: CategoryDescription,
+    maxOptions: number
+  ) {
+    if (!id.trim()) throw Error("id cannot be empty");
+    if (!description.trim()) throw Error("description cannot be empty");
+    this.id = id;
+    this.description = description;
+    this._maxOptions = maxOptions;
+  }
+
+  get options(): readonly Option[] {
+    return this._options;
+  }
+
+  get isComplete(): boolean {
+    return this.options.length === this._maxOptions;
+  }
+
+  addOption(option: Option) {
+    if (
+      this.options.some(({ description }) => option.description === description)
+    ) {
+      throw Error(
+        `Option '${option.description}' has already been added to category '${this.description}'`
+      );
+    }
+
+    if (this.isComplete) {
+      throw Error(
+        `All options in category '${this.description}' have already been added`
+      );
+    }
+
+    this._options.push(option);
+  }
+}

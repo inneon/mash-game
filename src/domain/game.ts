@@ -1,31 +1,5 @@
-export class Option {
-  readonly id: string;
-  readonly description: string;
-  constructor(id: string, description: string) {
-    if (!id.trim()) throw Error("id cannot be empty");
-    if (!description.trim()) throw Error("description cannot be empty");
-    this.id = id;
-    this.description = description;
-  }
-}
-
-export type CategoryDescription = "Where to live" | "Life partner" | "Car";
-
-export class Category {
-  readonly id: string;
-  readonly description: string;
-  readonly _options: Option[] = [];
-  constructor(id: string, description: CategoryDescription) {
-    if (!id.trim()) throw Error("id cannot be empty");
-    if (!description.trim()) throw Error("description cannot be empty");
-    this.id = id;
-    this.description = description;
-  }
-
-  get options(): readonly Option[] {
-    return this._options;
-  }
-}
+import { Category, Option } from "./option";
+import type { CategoryDescription } from "./option";
 
 export interface GameSettings {
   numberOfCategories: number;
@@ -60,7 +34,11 @@ export class Game {
     }
 
     this._categories.push(
-      new Category(crypto.randomUUID(), categoryDescription)
+      new Category(
+        crypto.randomUUID(),
+        categoryDescription,
+        this.gameSettings.numberOfOptions
+      )
     );
   }
 
@@ -72,17 +50,6 @@ export class Game {
       throw Error(`Category '${categoryDescription}' has not been added`);
     }
 
-    if (category._options.some(({ description }) => option === description)) {
-      throw Error(
-        `Option '${option}' has already been added to category '${categoryDescription}'`
-      );
-    }
-
-    if (category._options.length === this.gameSettings.numberOfOptions) {
-      throw Error(
-        `All options in category '${categoryDescription}' have already been added`
-      );
-    }
-    category._options.push(new Option(crypto.randomUUID(), option));
+    category.addOption(new Option(crypto.randomUUID(), option));
   }
 }
