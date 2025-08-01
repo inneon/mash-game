@@ -19,7 +19,7 @@ export type CategoryDescription = "Where to live" | "Life partner" | "Car";
 export interface Category {
   readonly id: string;
   readonly description: CategoryDescription;
-  options: readonly Option[];
+  readonly options: readonly Option[];
 }
 
 export class CategoryModel implements Category {
@@ -43,7 +43,7 @@ export class CategoryModel implements Category {
     return this._options;
   }
 
-  get isComplete(): boolean {
+  get isPopulated(): boolean {
     return this.options.length === this._maxOptions;
   }
 
@@ -56,7 +56,7 @@ export class CategoryModel implements Category {
       );
     }
 
-    if (this.isComplete) {
+    if (this.isPopulated) {
       throw Error(
         `All options in category '${this.description}' have already been added`
       );

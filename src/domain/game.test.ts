@@ -126,4 +126,47 @@ describe("Game", () => {
       );
     });
   });
+
+  describe("isPopulated", () => {
+    it("says a new game is not populated", () => {
+      const game = new GameModel(
+        "1dcd13f3-85c3-48d2-9be1-70b3c720403d",
+        buildGameSettings()
+      );
+
+      expect(game.isPopulated).toBe(false);
+    });
+
+    it("says a game will all categories filled is populated", () => {
+      const game = new GameModel(
+        "1dcd13f3-85c3-48d2-9be1-70b3c720403d",
+        buildGameSettings({ numberOfCategories: 2, numberOfOptions: 2 })
+      );
+
+      game.createCategory("Where to live");
+      game.addOption("Mansion", "Where to live");
+      game.addOption("House", "Where to live");
+
+      game.createCategory("Car");
+      game.addOption("Ford Escort", "Car");
+      game.addOption("Mini", "Car");
+
+      expect(game.isPopulated).toBe(true);
+    });
+
+    it("says a game will a single filled category is not populated", () => {
+      const game = new GameModel(
+        "1dcd13f3-85c3-48d2-9be1-70b3c720403d",
+        buildGameSettings({ numberOfCategories: 2, numberOfOptions: 2 })
+      );
+
+      game.createCategory("Where to live");
+      game.addOption("Mansion", "Where to live");
+      game.addOption("House", "Where to live");
+
+      game.createCategory("Car");
+
+      expect(game.isPopulated).toBe(false);
+    });
+  });
 });

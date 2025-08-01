@@ -7,7 +7,8 @@ export interface GameSettings {
 }
 
 export interface Game {
-  categories: readonly Category[];
+  readonly categories: readonly Category[];
+  readonly isPopulated: boolean;
 
   createCategory: (categoryDescription: CategoryDescription) => void;
   addOption: (option: string, categoryDescription: CategoryDescription) => void;
@@ -25,6 +26,13 @@ export class GameModel implements Game {
 
   get categories(): readonly Category[] {
     return this._categories;
+  }
+
+  get isPopulated(): boolean {
+    return (
+      this._categories.length === this.gameSettings.numberOfCategories &&
+      this._categories.every((category) => category.isPopulated)
+    );
   }
 
   createCategory(categoryDescription: CategoryDescription) {

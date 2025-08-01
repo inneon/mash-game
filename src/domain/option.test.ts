@@ -122,7 +122,7 @@ describe("Category", () => {
     });
   });
 
-  describe("isComplete", () => {
+  describe("isPopulated", () => {
     it("says it is not complete when more options can be added", () => {
       const actual = new CategoryModel(
         "0e39d8a0-e2f3-4a3c-b40a-83448a26adef",
@@ -130,7 +130,7 @@ describe("Category", () => {
         4
       );
 
-      expect(actual.isComplete).toBe(false);
+      expect(actual.isPopulated).toBe(false);
     });
 
     it("says it is complete when all options have been added", () => {
@@ -147,7 +147,7 @@ describe("Category", () => {
         new OptionModel("36e16176-2fbe-4c18-81cf-6c70bd0fb5b6", "Apartment")
       );
 
-      expect(actual.isComplete).toBe(true);
+      expect(actual.isPopulated).toBe(true);
     });
   });
 });
