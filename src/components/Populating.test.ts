@@ -5,19 +5,26 @@ import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
 import Populating from "./Populating.vue";
 import { useGameStore } from "../stores/gameStore";
-import { GameModel } from "../domain/game";
+import { GameModel, type Game } from "../domain/game";
 import { generateDefaultGame } from "../domain";
 
 describe("Populating.vue", () => {
-  it("adds the option to the store", async () => {
+  const setupPiniaWithPopulatingGame = (game: Game) => {
     const pinia = createTestingPinia({});
-
     setActivePinia(pinia);
     const gameStore = useGameStore();
     gameStore.$patch({
-      a: { state: "populating", activeGame: generateDefaultGame() },
+      a: { state: "populating", activeGame: game },
     });
-    gameStore.startGame();
+
+    return { pinia, gameStore };
+  };
+
+  it("adds the option to the store", async () => {
+    const { pinia, gameStore } = setupPiniaWithPopulatingGame(
+      generateDefaultGame()
+    );
+
     const spy = vi.spyOn(gameStore, "addOption");
 
     render(Populating, {
@@ -37,13 +44,7 @@ describe("Populating.vue", () => {
 
   describe("proceed button", () => {
     it("hides the button when the game is not populated", () => {
-      const pinia = createTestingPinia({});
-
-      setActivePinia(pinia);
-      const gameStore = useGameStore();
-      gameStore.$patch({
-        a: { state: "populating", activeGame: generateDefaultGame() },
-      });
+      const { pinia } = setupPiniaWithPopulatingGame(generateDefaultGame());
 
       render(Populating, {
         global: {
@@ -57,10 +58,6 @@ describe("Populating.vue", () => {
     });
 
     it("shows the button when the game is populated", () => {
-      const pinia = createTestingPinia({});
-
-      setActivePinia(pinia);
-      const gameStore = useGameStore();
       const game = new GameModel(crypto.randomUUID(), {
         numberOfCategories: 2,
         numberOfOptions: 2,
@@ -71,9 +68,8 @@ describe("Populating.vue", () => {
       game.createCategory("Where to live");
       game.addOption("Mansion", "Where to live");
       game.addOption("Hut", "Where to live");
-      gameStore.$patch({
-        a: { state: "populating", activeGame: game },
-      });
+
+      const { pinia } = setupPiniaWithPopulatingGame(game);
 
       render(Populating, {
         global: {
