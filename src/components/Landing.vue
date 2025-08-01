@@ -6,7 +6,7 @@ const gameStore = useGameStore();
 
 <template>
   <div class="card">
-    <button type="button" @click="gameStore.startGame">
+    <button type="button" @click="() => gameStore.startGame()">
       Start a game of MASH
     </button>
   </div>

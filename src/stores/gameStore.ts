@@ -1,7 +1,8 @@
 // stores/gameStore.ts
 import { defineStore } from "pinia";
 import { type Game, generateDefaultGame } from "../domain";
-import type { CategoryDescription } from "../domain";
+import type { CategoryDescription, GameSettings } from "../domain";
+import { GameModel } from "../domain/game";
 
 type StoreState =
   | {
@@ -17,11 +18,14 @@ const initial: { a: StoreState } = { a: { state: "setup" } };
 export const useGameStore = defineStore("game", {
   state: () => initial,
   actions: {
-    startGame() {
+    startGame(gameSettings?: GameSettings) {
       if (this.a.state !== "setup") return;
+      const game = gameSettings
+        ? new GameModel(crypto.randomUUID(), gameSettings)
+        : generateDefaultGame();
       this.a = {
         state: "populating",
-        activeGame: generateDefaultGame(),
+        activeGame: game,
       };
     },
     createCategory(description: CategoryDescription) {
