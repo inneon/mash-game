@@ -13,28 +13,28 @@ type StoreState =
       activeGame: Game;
     };
 
-const initial: { a: StoreState } = { a: { state: "setup" } };
-
 export const useGameStore = defineStore("game", {
-  state: () => initial,
+  state: (): { default: StoreState } => {
+    return { default: { state: "setup" } };
+  },
   actions: {
     startGame(gameSettings?: GameSettings) {
-      if (this.a.state !== "setup") return;
+      if (this.default.state !== "setup") return;
       const game = gameSettings
         ? new GameModel(crypto.randomUUID(), gameSettings)
         : generateDefaultGame();
-      this.a = {
+      this.default = {
         state: "populating",
         activeGame: game,
       };
     },
     createCategory(description: CategoryDescription) {
-      if (this.a.state !== "populating") return;
-      this.a.activeGame.createCategory(description);
+      if (this.default.state !== "populating") return;
+      this.default.activeGame.createCategory(description);
     },
     addOption(option: string, categoryDescription: CategoryDescription) {
-      if (this.a.state !== "populating") return;
-      this.a.activeGame.addOption(option, categoryDescription);
+      if (this.default.state !== "populating") return;
+      this.default.activeGame.addOption(option, categoryDescription);
     },
   },
 });

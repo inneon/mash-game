@@ -14,7 +14,7 @@ describe("Populating.vue", () => {
     setActivePinia(pinia);
     const gameStore = useGameStore();
     gameStore.$patch({
-      a: { state: "populating", activeGame: game },
+      default: { state: "populating", activeGame: game },
     });
 
     return { pinia, gameStore };

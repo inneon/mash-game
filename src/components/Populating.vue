@@ -6,17 +6,17 @@ const gameStore = useGameStore();
 </script>
 
 <template>
-  <div v-if="gameStore.a.state === 'populating'">
+  <div v-if="gameStore.default.state === 'populating'">
     <ul>
       <CategoryInput
-        v-for="category in gameStore.a.activeGame.categories"
+        v-for="category in gameStore.default.activeGame.categories"
         :key="category.id"
         :category="category"
         :maxOptions="4"
         :onAdd="(option) => gameStore.addOption(option, category.description)"
       />
     </ul>
-    <button v-if="gameStore.a.activeGame.isPopulated">Proceed</button>
+    <button v-if="gameStore.default.activeGame.isPopulated">Proceed</button>
   </div>
 </template>
 

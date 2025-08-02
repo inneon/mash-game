@@ -7,8 +7,8 @@ const gameStore = useGameStore();
 </script>
 
 <template>
-  <Landing v-if="gameStore.a.state === 'setup'" />
-  <Populating v-if="gameStore.a.state === 'populating'" />
+  <Landing v-if="gameStore.default.state === 'setup'" />
+  <Populating v-if="gameStore.default.state === 'populating'" />
 </template>
 
 <style scoped>
