@@ -24,7 +24,11 @@ type StoreState =
       state: "fateNumber";
       activeGame: Game;
     }
-  | { state: "elimination"; eliminator: Eliminator };
+  | { state: "elimination"; eliminator: Eliminator }
+  | {
+      state: "results";
+      results: { category: CategoryDescription; option: string }[];
+    };
 
 export const useGameStore = defineStore("game", {
   state: (): { default: StoreState } => {
@@ -71,6 +75,23 @@ export const useGameStore = defineStore("game", {
       if (this.default.state !== "elimination") return;
 
       this.default.eliminator.tick();
+    },
+    finish() {
+      if (this.default.state !== "elimination") return;
+
+      this.default = {
+        state: "results",
+        results: this.default.eliminator.currentState.categories.map(
+          (category) => {
+            return {
+              category: category.description,
+              option: category.options.filter(
+                ({ state }) => state === "chosen"
+              )[0].description,
+            };
+          }
+        ),
+      };
     },
   },
 });

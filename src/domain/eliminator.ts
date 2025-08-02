@@ -1,9 +1,9 @@
 import type { FateNumber } from "./fateNumber";
-import type { Category } from "./option";
+import type { Category, CategoryDescription } from "./option";
 
 export interface EliminationState {
   categories: {
-    description: string;
+    description: CategoryDescription;
     id: string;
     state: "unchosen" | "chosen";
     options: {

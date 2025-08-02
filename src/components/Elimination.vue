@@ -37,10 +37,18 @@ const gameStore = useGameStore();
       </div>
     </div>
     <button
+      v-if="gameStore.default.eliminator.currentState.state === 'unchosen'"
       @click="() => gameStore.step()"
       class="bg-summer-green-700 text-summer-green-50 p-4 w-1/2 mx-auto block"
     >
       Step
+    </button>
+    <button
+      v-if="gameStore.default.eliminator.currentState.state === 'chosen'"
+      @click="() => gameStore.finish()"
+      class="bg-summer-green-700 text-summer-green-50 p-4 w-1/2 mx-auto block"
+    >
+      Results
     </button>
   </div>
 </template>
