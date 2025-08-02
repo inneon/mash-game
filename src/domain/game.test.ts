@@ -42,9 +42,9 @@ describe("Game", () => {
         buildGameSettings()
       );
 
-      game.createCategory("Where to live");
+      game.createCategory("Where you'll live");
 
-      expect(game.categories[0].description).toBe("Where to live");
+      expect(game.categories[0].description).toBe("Where you'll live");
     });
 
     it("rejects adding the same category twice", () => {
@@ -53,10 +53,10 @@ describe("Game", () => {
         buildGameSettings()
       );
 
-      game.createCategory("Where to live");
+      game.createCategory("Where you'll live");
 
-      expect(() => game.createCategory("Where to live")).toThrow(
-        "Category 'Where to live' has already been added"
+      expect(() => game.createCategory("Where you'll live")).toThrow(
+        "Category 'Where you'll live' has already been added"
       );
     });
 
@@ -66,9 +66,9 @@ describe("Game", () => {
         buildGameSettings({ numberOfCategories: 1 })
       );
 
-      game.createCategory("Where to live");
+      game.createCategory("Where you'll live");
 
-      expect(() => game.createCategory("Life partner")).toThrow(
+      expect(() => game.createCategory("Your pet")).toThrow(
         "All categories have already been added"
       );
     });
@@ -80,9 +80,9 @@ describe("Game", () => {
         "a9d21ed1-06d0-419c-ba43-a54b3f2d4693",
         buildGameSettings()
       );
-      game.createCategory("Where to live");
+      game.createCategory("Where you'll live");
 
-      game.addOption("House", "Where to live");
+      game.addOption("House", "Where you'll live");
 
       expect(game.categories[0].options[0].description).toBe("House");
     });
@@ -93,8 +93,8 @@ describe("Game", () => {
         buildGameSettings()
       );
 
-      expect(() => game.addOption("Bently", "Car")).toThrow(
-        "Category 'Car' has not been added"
+      expect(() => game.addOption("Bently", "What you'll drive")).toThrow(
+        "Category 'What you'll drive' has not been added"
       );
     });
 
@@ -103,12 +103,12 @@ describe("Game", () => {
         "a9d21ed1-06d0-419c-ba43-a54b3f2d4693",
         buildGameSettings({ numberOfOptions: 1 })
       );
-      game.createCategory("Where to live");
+      game.createCategory("Where you'll live");
 
-      game.addOption("House", "Where to live");
+      game.addOption("House", "Where you'll live");
 
-      expect(() => game.addOption("Mansion", "Where to live")).toThrow(
-        "All options in category 'Where to live' have already been added"
+      expect(() => game.addOption("Mansion", "Where you'll live")).toThrow(
+        "All options in category 'Where you'll live' have already been added"
       );
     });
 
@@ -117,12 +117,12 @@ describe("Game", () => {
         "a9d21ed1-06d0-419c-ba43-a54b3f2d4693",
         buildGameSettings()
       );
-      game.createCategory("Where to live");
+      game.createCategory("Where you'll live");
 
-      game.addOption("House", "Where to live");
+      game.addOption("House", "Where you'll live");
 
-      expect(() => game.addOption("House", "Where to live")).toThrow(
-        "Option 'House' has already been added to category 'Where to live'"
+      expect(() => game.addOption("House", "Where you'll live")).toThrow(
+        "Option 'House' has already been added to category 'Where you'll live'"
       );
     });
   });
@@ -143,13 +143,13 @@ describe("Game", () => {
         buildGameSettings({ numberOfCategories: 2, numberOfOptions: 2 })
       );
 
-      game.createCategory("Where to live");
-      game.addOption("Mansion", "Where to live");
-      game.addOption("House", "Where to live");
+      game.createCategory("Where you'll live");
+      game.addOption("Mansion", "Where you'll live");
+      game.addOption("House", "Where you'll live");
 
-      game.createCategory("Car");
-      game.addOption("Ford Escort", "Car");
-      game.addOption("Mini", "Car");
+      game.createCategory("What you'll drive");
+      game.addOption("Ford Escort", "What you'll drive");
+      game.addOption("Mini", "What you'll drive");
 
       expect(game.isPopulated).toBe(true);
     });
@@ -160,11 +160,11 @@ describe("Game", () => {
         buildGameSettings({ numberOfCategories: 2, numberOfOptions: 2 })
       );
 
-      game.createCategory("Where to live");
-      game.addOption("Mansion", "Where to live");
-      game.addOption("House", "Where to live");
+      game.createCategory("Where you'll live");
+      game.addOption("Mansion", "Where you'll live");
+      game.addOption("House", "Where you'll live");
 
-      game.createCategory("Car");
+      game.createCategory("What you'll drive");
 
       expect(game.isPopulated).toBe(false);
     });

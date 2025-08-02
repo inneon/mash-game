@@ -14,7 +14,10 @@ export class OptionModel implements Option {
   }
 }
 
-export type CategoryDescription = "Where to live" | "Life partner" | "Car";
+export type CategoryDescription =
+  | "Where you'll live"
+  | "Your pet"
+  | "What you'll drive";
 
 export interface Category {
   readonly id: string;

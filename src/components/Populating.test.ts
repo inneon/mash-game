@@ -33,13 +33,13 @@ describe("Populating.vue", () => {
       },
     });
 
-    const input = screen.getByPlaceholderText("Car option");
+    const input = screen.getByPlaceholderText("What you'll drive option");
     await userEvent.type(input, "Ford escort");
 
-    const button = screen.getByText("Add Car option");
+    const button = screen.getByText("Add What you'll drive option");
     await userEvent.click(button);
 
-    expect(spy).toHaveBeenCalledWith("Ford escort", "Car");
+    expect(spy).toHaveBeenCalledWith("Ford escort", "What you'll drive");
   });
 
   describe("proceed button", () => {
@@ -62,12 +62,12 @@ describe("Populating.vue", () => {
         numberOfCategories: 2,
         numberOfOptions: 2,
       });
-      game.createCategory("Car");
-      game.addOption("Ford Escort", "Car");
-      game.addOption("Mini", "Car");
-      game.createCategory("Where to live");
-      game.addOption("Mansion", "Where to live");
-      game.addOption("Hut", "Where to live");
+      game.createCategory("What you'll drive");
+      game.addOption("Ford Escort", "What you'll drive");
+      game.addOption("Mini", "What you'll drive");
+      game.createCategory("Where you'll live");
+      game.addOption("Mansion", "Where you'll live");
+      game.addOption("Hut", "Where you'll live");
 
       const { pinia, gameStore } = setupPiniaWithPopulatingGame(game);
       const spy = vi.spyOn(gameStore, "completePopulation");

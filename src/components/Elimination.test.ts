@@ -13,7 +13,7 @@ describe("Elimination.vue", () => {
       [
         {
           id: "e1edb18e-4375-4896-9614-074a4a65d2a8",
-          description: "Car",
+          description: "What you'll drive",
           options: [
             {
               id: "23d7deee-fb6e-41f4-9016-0982fbb994bc",
@@ -27,7 +27,7 @@ describe("Elimination.vue", () => {
         },
         {
           id: "e1edb18e-4375-4896-9614-074a4a65d2a8",
-          description: "Where to live",
+          description: "Where you'll live",
           options: [
             {
               id: "23d7deee-fb6e-41f4-9016-0982fbb994bc",

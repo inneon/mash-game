@@ -6,7 +6,7 @@ describe("Eliminator", () => {
   const basicCategoriesTwoByTwo: Category[] = [
     {
       id: "012aecef-2f5e-49b1-a13d-a91e1a1795f5",
-      description: "Car",
+      description: "What you'll drive",
       options: [
         {
           id: "390f67c1-8148-4fcd-8541-62121f29b9fa",
@@ -17,7 +17,7 @@ describe("Eliminator", () => {
     },
     {
       id: "378d363e-467d-4e44-a20a-86599a34987a",
-      description: "Where to live",
+      description: "Where you'll live",
       options: [
         {
           id: "a7f307e5-ce52-4631-bd88-01334a288764",
@@ -33,7 +33,7 @@ describe("Eliminator", () => {
   const basicCategoriesTwoByThree: Category[] = [
     {
       id: "012aecef-2f5e-49b1-a13d-a91e1a1795f5",
-      description: "Car",
+      description: "What you'll drive",
       options: [
         {
           id: "390f67c1-8148-4fcd-8541-62121f29b9fa",
@@ -45,7 +45,7 @@ describe("Eliminator", () => {
     },
     {
       id: "378d363e-467d-4e44-a20a-86599a34987a",
-      description: "Where to live",
+      description: "Where you'll live",
       options: [
         {
           id: "a7f307e5-ce52-4631-bd88-01334a288764",
@@ -66,7 +66,7 @@ describe("Eliminator", () => {
     categories: [
       {
         id: "012aecef-2f5e-49b1-a13d-a91e1a1795f5",
-        description: "Car",
+        description: "What you'll drive",
         state: "unchosen",
         options: [
           {
@@ -83,7 +83,7 @@ describe("Eliminator", () => {
       },
       {
         id: "378d363e-467d-4e44-a20a-86599a34987a",
-        description: "Where to live",
+        description: "Where you'll live",
         state: "unchosen",
         options: [
           {
@@ -105,7 +105,7 @@ describe("Eliminator", () => {
     categories: [
       {
         id: "012aecef-2f5e-49b1-a13d-a91e1a1795f5",
-        description: "Car",
+        description: "What you'll drive",
         state: "unchosen",
         options: [
           {
@@ -127,7 +127,7 @@ describe("Eliminator", () => {
       },
       {
         id: "378d363e-467d-4e44-a20a-86599a34987a",
-        description: "Where to live",
+        description: "Where you'll live",
         state: "unchosen",
         options: [
           {

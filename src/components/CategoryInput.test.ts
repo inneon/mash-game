@@ -8,7 +8,7 @@ describe("CategoryInput.vue", () => {
   const buildProps = (
     overrides: Partial<CategoryInputProps> = {}
   ): CategoryInputProps => {
-    const categoryDescription: CategoryDescription = "Car";
+    const categoryDescription: CategoryDescription = "What you'll drive";
     return {
       category: {
         id: "0955485e-714f-4822-aaeb-0bf1f87490df",
@@ -26,12 +26,12 @@ describe("CategoryInput.vue", () => {
       props: buildProps({
         category: {
           id: "7f7482d4-058f-4226-b6f7-822393100aba",
-          description: "Car",
+          description: "What you'll drive",
           options: [],
         },
       }),
     });
-    const categoryDescription = screen.queryByText("Car");
+    const categoryDescription = screen.queryByText("What you'll drive");
     expect(categoryDescription).to.exist;
   });
 
@@ -40,7 +40,7 @@ describe("CategoryInput.vue", () => {
       props: buildProps({
         category: {
           id: "7f7482d4-058f-4226-b6f7-822393100aba",
-          description: "Car",
+          description: "What you'll drive",
           options: [
             {
               id: "f9694712-aa5f-483c-9a03-800a9246d0c5",
@@ -63,7 +63,7 @@ describe("CategoryInput.vue", () => {
         props: buildProps({
           category: {
             id: "7f7482d4-058f-4226-b6f7-822393100aba",
-            description: "Car",
+            description: "What you'll drive",
             options: [
               {
                 id: "f9694712-aa5f-483c-9a03-800a9246d0c5",
@@ -79,7 +79,9 @@ describe("CategoryInput.vue", () => {
         }),
       });
 
-      const addOptionButton = screen.queryByText("Add Car option");
+      const addOptionButton = screen.queryByText(
+        "Add What you'll drive option"
+      );
       expect(addOptionButton).to.exist;
     });
 
@@ -88,7 +90,7 @@ describe("CategoryInput.vue", () => {
         props: buildProps({
           category: {
             id: "7f7482d4-058f-4226-b6f7-822393100aba",
-            description: "Car",
+            description: "What you'll drive",
             options: [
               {
                 id: "f9694712-aa5f-483c-9a03-800a9246d0c5",
@@ -104,7 +106,9 @@ describe("CategoryInput.vue", () => {
         }),
       });
 
-      const addOptionButton = screen.queryByText("Add Car option");
+      const addOptionButton = screen.queryByText(
+        "Add What you'll drive option"
+      );
       expect(addOptionButton).not.to.exist;
     });
 
@@ -116,9 +120,9 @@ describe("CategoryInput.vue", () => {
         }),
       });
 
-      const textInput = screen.getByPlaceholderText("Car option");
+      const textInput = screen.getByPlaceholderText("What you'll drive option");
       await userEvent.type(textInput, "Mansion");
-      const addOptionButton = screen.getByText("Add Car option");
+      const addOptionButton = screen.getByText("Add What you'll drive option");
       await userEvent.click(addOptionButton);
 
       expect(onAdd).toBeCalledWith("Mansion");

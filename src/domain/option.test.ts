@@ -42,13 +42,13 @@ describe("Option", () => {
 describe("Category", () => {
   describe("constructor", () => {
     it("will not accept an empty id", () => {
-      expect(() => new CategoryModel("", "Where to live", 4)).toThrow(
+      expect(() => new CategoryModel("", "Where you'll live", 4)).toThrow(
         "id cannot be empty"
       );
     });
 
     it("will not accept a whitespace id", () => {
-      expect(() => new CategoryModel("    ", "Where to live", 4)).toThrow(
+      expect(() => new CategoryModel("    ", "Where you'll live", 4)).toThrow(
         "id cannot be empty"
       );
     });
@@ -56,12 +56,12 @@ describe("Category", () => {
     it("can construct a category", () => {
       const actual = new CategoryModel(
         "0e39d8a0-e2f3-4a3c-b40a-83448a26adef",
-        "Where to live",
+        "Where you'll live",
         4
       );
 
       expect(actual.id).toBe("0e39d8a0-e2f3-4a3c-b40a-83448a26adef");
-      expect(actual.description).toBe("Where to live");
+      expect(actual.description).toBe("Where you'll live");
       expect(actual.options).toStrictEqual([]);
     });
   });
@@ -70,7 +70,7 @@ describe("Category", () => {
     it("adds an option", () => {
       const actual = new CategoryModel(
         "0e39d8a0-e2f3-4a3c-b40a-83448a26adef",
-        "Where to live",
+        "Where you'll live",
         4
       );
 
@@ -84,7 +84,7 @@ describe("Category", () => {
     it("rejects a duplicate option", () => {
       const actual = new CategoryModel(
         "0e39d8a0-e2f3-4a3c-b40a-83448a26adef",
-        "Where to live",
+        "Where you'll live",
         4
       );
 
@@ -97,14 +97,14 @@ describe("Category", () => {
           new OptionModel("686f7877-2edd-45f4-9373-3387741f32e6", "Mansion")
         )
       ).toThrow(
-        "Option 'Mansion' has already been added to category 'Where to live'"
+        "Option 'Mansion' has already been added to category 'Where you'll live'"
       );
     });
 
     it("rejects more than the maximum number of options", () => {
       const actual = new CategoryModel(
         "0e39d8a0-e2f3-4a3c-b40a-83448a26adef",
-        "Where to live",
+        "Where you'll live",
         1
       );
 
@@ -117,7 +117,7 @@ describe("Category", () => {
           new OptionModel("686f7877-2edd-45f4-9373-3387741f32e6", "House")
         )
       ).toThrow(
-        "All options in category 'Where to live' have already been added"
+        "All options in category 'Where you'll live' have already been added"
       );
     });
   });
@@ -126,7 +126,7 @@ describe("Category", () => {
     it("says it is not complete when more options can be added", () => {
       const actual = new CategoryModel(
         "0e39d8a0-e2f3-4a3c-b40a-83448a26adef",
-        "Where to live",
+        "Where you'll live",
         4
       );
 
@@ -136,7 +136,7 @@ describe("Category", () => {
     it("says it is complete when all options have been added", () => {
       const actual = new CategoryModel(
         "0e39d8a0-e2f3-4a3c-b40a-83448a26adef",
-        "Where to live",
+        "Where you'll live",
         2
       );
 

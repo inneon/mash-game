@@ -5,7 +5,7 @@ I am loosely using [DDD](https://medium.com/the-coding-matrix/ddd-101-the-5-minu
 ## Core domain concepts
 
 - **Game** - the aggregate root for a game of MASH.
-- **Category** - several **Category**s are contained within a **Game**. For example "job" or "car".
+- **Category** - several **Category**s are contained within a **Game**. For example "job" or "What you'll drive".
 - **Option** - several **Option**s are available per option. These are populated in the **Populating** stage.
 - **Fate number** - the number that is chosen as the number of skip steps during **Elimination**
 
