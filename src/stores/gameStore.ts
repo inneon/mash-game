@@ -6,7 +6,11 @@ import {
   GameModel,
   FateNumber,
 } from "../domain";
-import type { CategoryDescription, GameSettings } from "../domain";
+import {
+  Eliminator,
+  type CategoryDescription,
+  type GameSettings,
+} from "../domain";
 
 type StoreState =
   | {
@@ -19,8 +23,8 @@ type StoreState =
   | {
       state: "fateNumber";
       activeGame: Game;
-      fateNumber?: FateNumber;
-    };
+    }
+  | { state: "elimination"; eliminator: Eliminator };
 
 export const useGameStore = defineStore("game", {
   state: (): { default: StoreState } => {
@@ -55,7 +59,18 @@ export const useGameStore = defineStore("game", {
     chooseFateNumber(value: number) {
       if (this.default.state !== "fateNumber") return;
       const fateNumber = new FateNumber(value);
-      this.default.fateNumber = fateNumber;
+      this.default = {
+        state: "elimination",
+        eliminator: new Eliminator(
+          this.default.activeGame.categories,
+          fateNumber
+        ),
+      };
+    },
+    step() {
+      if (this.default.state !== "elimination") return;
+
+      this.default.eliminator.tick();
     },
   },
 });

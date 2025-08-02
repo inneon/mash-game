@@ -21,7 +21,7 @@ export class Eliminator {
   private readonly _fateNumber: number;
   private _fateCountdown: number;
 
-  constructor(categories: Category[], fateNumber: FateNumber) {
+  constructor(categories: readonly Category[], fateNumber: FateNumber) {
     const mappedCategories: EliminationState["categories"] = categories.map(
       ({ id, description, options }) => ({
         id,
