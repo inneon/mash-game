@@ -57,7 +57,7 @@ describe("Populating.vue", () => {
       expect(proceedButton).not.to.exist;
     });
 
-    it("shows the button when the game is populated", () => {
+    it("can move to getting FateNumber if the game is populated", async () => {
       const game = new GameModel(crypto.randomUUID(), {
         numberOfCategories: 2,
         numberOfOptions: 2,
@@ -69,7 +69,8 @@ describe("Populating.vue", () => {
       game.addOption("Mansion", "Where to live");
       game.addOption("Hut", "Where to live");
 
-      const { pinia } = setupPiniaWithPopulatingGame(game);
+      const { pinia, gameStore } = setupPiniaWithPopulatingGame(game);
+      const spy = vi.spyOn(gameStore, "completePopulation");
 
       render(Populating, {
         global: {
@@ -77,9 +78,10 @@ describe("Populating.vue", () => {
         },
       });
 
-      const proceedButton = screen.queryByText("Proceed");
+      const proceedButton = screen.getByText("Proceed");
+      await userEvent.click(proceedButton);
 
-      expect(proceedButton).to.exist;
+      expect(spy).toBeCalled();
     });
   });
 });

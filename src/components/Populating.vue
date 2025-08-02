@@ -16,7 +16,13 @@ const gameStore = useGameStore();
         :onAdd="(option) => gameStore.addOption(option, category.description)"
       />
     </ul>
-    <button v-if="gameStore.default.activeGame.isPopulated">Proceed</button>
+    <button
+      v-if="gameStore.default.activeGame.isPopulated"
+      type="button"
+      @click="gameStore.completePopulation"
+    >
+      Proceed
+    </button>
   </div>
 </template>
 

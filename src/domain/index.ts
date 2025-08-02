@@ -1,4 +1,5 @@
+export { GameModel } from "./game";
 export type { Game, GameSettings } from "./game";
-export type { Category, Option } from "./option";
-export type { CategoryDescription } from "./option";
+export type { Category, Option, CategoryDescription } from "./option";
+export { FateNumber } from "./fateNumber";
 export { generateDefaultGame } from "./defaultGame";

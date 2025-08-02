@@ -1,8 +1,12 @@
 // stores/gameStore.ts
 import { defineStore } from "pinia";
-import { type Game, generateDefaultGame } from "../domain";
+import {
+  type Game,
+  generateDefaultGame,
+  GameModel,
+  FateNumber,
+} from "../domain";
 import type { CategoryDescription, GameSettings } from "../domain";
-import { GameModel } from "../domain/game";
 
 type StoreState =
   | {
@@ -11,6 +15,11 @@ type StoreState =
   | {
       state: "populating";
       activeGame: Game;
+    }
+  | {
+      state: "fateNumber";
+      activeGame: Game;
+      fateNumber?: FateNumber;
     };
 
 export const useGameStore = defineStore("game", {
@@ -35,6 +44,18 @@ export const useGameStore = defineStore("game", {
     addOption(option: string, categoryDescription: CategoryDescription) {
       if (this.default.state !== "populating") return;
       this.default.activeGame.addOption(option, categoryDescription);
+    },
+    completePopulation() {
+      if (this.default.state !== "populating") return;
+      this.default = {
+        state: "fateNumber",
+        activeGame: this.default.activeGame,
+      };
+    },
+    chooseFateNumber(value: number) {
+      if (this.default.state !== "fateNumber") return;
+      const fateNumber = new FateNumber(value);
+      this.default.fateNumber = fateNumber;
     },
   },
 });
