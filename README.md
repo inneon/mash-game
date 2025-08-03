@@ -1,5 +1,34 @@
-# Vue 3 + TypeScript + Vite
+# MASH game with Vue 3
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+This is my submission for the MASH game for take home excercise.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## Commands
+
+To run:
+
+- First time only:
+
+```
+nvm use
+npm i
+```
+
+- Then run:
+
+```
+npm run dev
+```
+
+- To test:
+
+```
+npm run test
+```
+
+## Other stuff
+
+I have also written about:
+
+- [My general thoughts](./docs/thoughts.md)
+- [My answers to the follow up questions](./docs/followUpQuestions.md)
+- [How I modelled the domain](./docs/domainModels.md)
